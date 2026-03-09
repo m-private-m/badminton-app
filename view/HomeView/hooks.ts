@@ -1,34 +1,14 @@
-import { useCallback, useMemo, useState } from "react"
+import { useRouter } from "next/navigation"
+import { useCallback } from "react"
 
-export const useHomeView =()=>{
-    const [teamAPoint,setTeamAPoint]=useState(0)
-    const [teamBPoint,setTeamBPoint]=useState(0)
-    const matchPoint = 5
+export const useHomeView = ()=>{
+    const router = useRouter()
 
-    const handleTeamAPoint=useCallback(()=>{
-        setTeamAPoint(teamAPoint+1);
-    },[teamAPoint])
-
-    const handleTeamBPoint=useCallback(()=>{
-        setTeamBPoint(teamBPoint+1);
-    },[teamBPoint])
-
-    const isWin = useCallback((myself:number)=>{
-        // TODO: デュースありの場合の判定を追加
-        if(myself===matchPoint)return true
-        return false
-    },[])
-
-    const hasWinner = useMemo(()=>{
-        return isWin(teamAPoint)||isWin(teamBPoint)
-    },[isWin, teamAPoint, teamBPoint])
+    const handleGameStartButton = useCallback(()=>{
+        router.push('/game')
+    },[router])
 
     return{
-        teamAPoint,
-        teamBPoint,
-        handleTeamAPoint,
-        handleTeamBPoint,
-        isWin,
-        hasWinner
+        handleGameStartButton
     }
 }
